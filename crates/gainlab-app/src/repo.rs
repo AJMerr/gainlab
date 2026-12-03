@@ -1137,6 +1137,8 @@ pub struct SessionExerciseView {
     pub equipment: Equipment,
     pub equipment_label: &'static str,
     pub bar_loaded: bool,
+    /// How much the weight buttons change the load at this gym.
+    pub step: f64,
     pub rep_lo: u32,
     pub rep_hi: u32,
     pub rest_sec: u32,
@@ -1298,6 +1300,7 @@ pub fn session_view(conn: &Connection, id: &str) -> Result<SessionView> {
             equipment: ex.equipment,
             equipment_label: ex.equipment.label(),
             bar_loaded: matches!(ex.equipment, Equipment::Barbell | Equipment::EzBar),
+            step: gym.step(ex.equipment).unwrap_or(5.0),
             rep_lo,
             rep_hi,
             rest_sec,

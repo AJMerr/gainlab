@@ -157,6 +157,16 @@ impl Gym {
         Some(round_tenth(steps * step))
     }
 
+    /// The smallest change in load this gym can make with the equipment: a pair of the
+    /// smallest plates on a bar, or one step of a dumbbell rack or weight stack.
+    pub fn step(&self, kind: Equipment) -> Option<f64> {
+        if self.bar_for(kind).is_some() {
+            let smallest = self.plates_lb.iter().copied().fold(f64::INFINITY, f64::min);
+            return (smallest.is_finite() && smallest > 0.0).then_some(smallest * 2.0);
+        }
+        self.step_for(kind).filter(|s| *s > 0.0)
+    }
+
     /// The heaviest load this gym can make that is no heavier than `weight` (never below an
     /// empty bar or one step), or `None` for equipment without meaningful load.
     pub fn load_at_most(&self, kind: Equipment, weight: f64) -> Option<f64> {
