@@ -17,3 +17,4 @@ All notable changes to GainLab are listed here. The format follows
 - Missed-day make-ups and skips, and an on-plan streak that counts rest days.
 - Rest timer with a notification, and per-exercise history charts.
 - The free-exercise-db library (739 lifting exercises) plus custom exercises.
+- Android build: a Nix dev shell with the Android SDK/NDK, and signed release APKs for sideloading.

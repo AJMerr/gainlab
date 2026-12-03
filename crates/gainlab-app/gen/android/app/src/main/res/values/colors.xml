@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Match the app's background color so there's no white flash before the UI loads. -->
+    <color name="gainlab_bg">#FFF2F3F5</color>
+</resources>

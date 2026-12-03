@@ -15,6 +15,8 @@ Run everything inside `nix develop`.
 - `cargo test --workspace`
 - `cargo clippy --workspace --all-targets -- -D warnings` and `cargo fmt --all`
 - `cargo tauri dev` from `crates/gainlab-app` runs the desktop build with hot reload
+- Android: `nix develop .#android`, then `cargo tauri android build --apk --target aarch64` (or `cargo tauri android dev` with a phone on USB). The Android project in `crates/gainlab-app/gen/android` is committed; edit it there (manifest, theme, signing).
+- The app version lives in both `Cargo.toml` (`workspace.package.version`) and `crates/gainlab-app/tauri.conf.json`; bump them together.
 
 ## Rules
 

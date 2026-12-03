@@ -40,6 +40,23 @@ cargo test --workspace
 cd crates/gainlab-app && cargo tauri dev
 ```
 
+### Android
+
+The `android` dev shell adds the Android SDK and NDK, JDK 21 and Rust's Android targets. Entering it accepts the Android SDK license.
+
+```sh
+nix develop .#android
+cd crates/gainlab-app
+
+# Run on a phone connected over USB (USB debugging on), with live reload
+cargo tauri android dev
+
+# Build an APK to install on a phone
+cargo tauri android build --apk --target aarch64
+```
+
+Release builds are signed when `crates/gainlab-app/gen/android/keystore.properties` exists (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). It's gitignored; keep the keystore itself outside the repo. Without it, the release APK is unsigned and Android won't install it.
+
 The exercise library is [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (public domain), bundled by `scripts/import-exercises.sh`.
 
 ## License
