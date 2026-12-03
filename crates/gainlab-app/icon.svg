@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Placeholder app icon: a loaded barbell in the Volt accent on the app's near-black. -->
+  <rect width="1024" height="1024" rx="224" fill="#0B0D10"/>
+  <rect x="160" y="488" width="704" height="48" rx="24" fill="#C9F03E"/>
+  <rect x="236" y="332" width="76" height="360" rx="24" fill="#C9F03E"/>
+  <rect x="328" y="392" width="56" height="240" rx="20" fill="#C9F03E"/>
+  <rect x="712" y="332" width="76" height="360" rx="24" fill="#C9F03E"/>
+  <rect x="640" y="392" width="56" height="240" rx="20" fill="#C9F03E"/>
+</svg>

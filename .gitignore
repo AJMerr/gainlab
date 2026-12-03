@@ -1,8 +1,9 @@
 # Rust
 /target/
 
-# Tauri: generated Android/iOS projects and build output
-/crates/gainlab-app/gen/
+# Tauri: regenerated on every build. The Android project in gen/android is committed;
+# its own .gitignore keeps build output out.
+/crates/gainlab-app/gen/schemas/
 /crates/gainlab-app/target/
 
 # Android signing — never commit
