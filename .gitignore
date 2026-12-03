@@ -1,0 +1,29 @@
+# Rust
+/target/
+
+# Tauri: generated Android/iOS projects and build output
+/crates/gainlab-app/gen/
+/crates/gainlab-app/target/
+
+# Android signing — never commit
+*.keystore
+*.jks
+keystore.properties
+
+# Nix
+/result
+/result-*
+.direnv/
+
+# Local runtime data — never commit
+*.sqlite
+*.sqlite3
+*.db
+.env
+.env.*
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
