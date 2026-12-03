@@ -157,6 +157,26 @@ impl Gym {
         Some(round_tenth(steps * step))
     }
 
+    /// The heaviest load this gym can make that is no heavier than `weight` (never below an
+    /// empty bar or one step), or `None` for equipment without meaningful load.
+    pub fn load_at_most(&self, kind: Equipment, weight: f64) -> Option<f64> {
+        if let Some(bar) = self.bar_for(kind) {
+            let smallest = self.plates_lb.iter().copied().fold(f64::INFINITY, f64::min);
+            if !smallest.is_finite() || smallest <= 0.0 {
+                return Some(bar);
+            }
+            let pair = smallest * 2.0;
+            let pairs = ((weight - bar).max(0.0) / pair + 1e-9).floor();
+            return Some(round_tenth(bar + pairs * pair));
+        }
+        let step = self.step_for(kind)?;
+        if step <= 0.0 {
+            return None;
+        }
+        let steps = (weight / step + 1e-9).floor().max(1.0);
+        Some(round_tenth(steps * step))
+    }
+
     /// The plates to put on each side of the bar for `total`, when it is bar-loaded and
     /// the gym's plates can make it.
     pub fn plates_for(&self, kind: Equipment, total: f64) -> Option<plates::Load> {
@@ -172,6 +192,16 @@ fn round_tenth(value: f64) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn load_at_most_rounds_down_to_a_makeable_load() {
+        let gym = Gym::standard("g", "Gym");
+        assert_eq!(gym.load_at_most(Equipment::Barbell, 121.5), Some(120.0));
+        assert_eq!(gym.load_at_most(Equipment::Barbell, 30.0), Some(45.0));
+        assert_eq!(gym.load_at_most(Equipment::Dumbbell, 27.0), Some(25.0));
+        assert_eq!(gym.load_at_most(Equipment::Cable, 4.0), Some(10.0));
+        assert_eq!(gym.load_at_most(Equipment::Bands, 4.0), None);
+    }
 
     #[test]
     fn maps_library_names() {
